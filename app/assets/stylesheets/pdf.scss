@@ -1,1 +1,368 @@
 @charset "utf-8";
+
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400;700&family=Nunito:wght@400;700&family=Roboto:wght@400;700&display=swap");
+
+// =========================================================================
+// LCMS Core PDF defaults
+// =========================================================================
+// Spec: "LCMS Core Styling Defaults". Open items live in
+// docs/core/styling-defaults-needs-clarification.md.
+//
+// Note on !important: imported Google-Doc HTML carries inline style="..." on
+// every <p>/<span> (font-family, font-size, color, line-height). Inline styles
+// beat any class selector, so spec-mandated overrides ("always overwrite color
+// and size to the preset body style") must use !important until the source-doc
+// CSS normalization pass (Q6) strips those inline attributes per-element.
+// Once that lands, !important here can be removed.
+
+// --- Design tokens -------------------------------------------------------
+
+$font-family-body: "Lexend", Arial, sans-serif !default;
+$font-family-heading: $font-family-body !default;
+
+$color-text: #000000 !default;
+$color-text-muted: #434343 !default;
+
+$font-size-body: 11pt !default;
+$font-size-caption: 9pt !default;
+$line-height-body: 1.15 !default;
+
+$font-size-h1: 22pt !default;
+$font-size-h2: 18pt !default;
+$font-size-h3: 14pt !default;
+$font-size-h4: 13pt !default;
+$font-size-h5: 12pt !default;
+$font-size-h6: 11pt !default;
+
+$space-heading-large: 6pt !default;  // H1, H2 paragraph-after
+$space-heading-medium: 4pt !default; // H3 paragraph-after
+
+// --- Base / body ---------------------------------------------------------
+
+body {
+  font-family: $font-family-body !important;
+  font-size: $font-size-body !important;
+  color: $color-text !important;
+  line-height: $line-height-body !important;
+  margin: 0;
+}
+
+p,
+span,
+li,
+td,
+th {
+  font-family: $font-family-body !important;
+  font-size: $font-size-body !important;
+  color: $color-text !important;
+  line-height: $line-height-body !important;
+}
+
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  line-height: $line-height-body;
+}
+
+// --- Highlighting --------------------------------------------------------
+// Spec: not included by default; clients must request.
+// Strip Google-Doc inline background-color on inline text elements.
+
+span,
+p {
+  background-color: transparent !important;
+}
+
+// --- Headings ------------------------------------------------------------
+
+%heading-base {
+  font-family: $font-family-heading !important;
+  font-weight: bold !important;
+  text-align: left !important;
+  margin-top: 0;
+}
+
+h1 {
+  @extend %heading-base;
+  font-size: $font-size-h1 !important;
+  color: $color-text !important;
+  margin-bottom: $space-heading-large;
+}
+
+h2 {
+  @extend %heading-base;
+  font-size: $font-size-h2 !important;
+  color: $color-text !important;
+  margin-bottom: $space-heading-large;
+}
+
+h3 {
+  @extend %heading-base;
+  font-size: $font-size-h3 !important;
+  color: $color-text-muted !important;
+  margin-bottom: $space-heading-medium;
+}
+
+h4 {
+  @extend %heading-base;
+  font-size: $font-size-h4 !important;
+  color: $color-text !important;
+  margin-bottom: 0;
+}
+
+h5 {
+  @extend %heading-base;
+  font-size: $font-size-h5 !important;
+  color: $color-text-muted !important;
+  margin-bottom: 0;
+}
+
+h6 {
+  @extend %heading-base;
+  font-size: $font-size-h6 !important;
+  color: $color-text !important;
+  font-style: italic !important;
+  margin-bottom: 0;
+}
+
+// --- Images --------------------------------------------------------------
+// Caption rendered by lib/doc_template/templates/image.html.erb as
+// <figcaption>. The "credit" element from the spec is not yet present in
+// the template markup (tracked in clarification doc, Q7).
+
+figure {
+  margin: 0;
+}
+
+figcaption {
+  font-family: $font-family-body !important;
+  font-size: $font-size-caption !important;
+  color: $color-text !important;
+  text-align: right;
+}
+
+// --- Material tag --------------------------------------------------------
+// Rendered by lib/doc_template/tags/material_tag.rb as
+// <a class="o-ld-material">.
+
+.o-ld-material {
+  font-style: italic !important;
+}
+
+// --- Lesson banner -------------------------------------------------------
+// Rendered by app/views/documents/pdf/_header.html.erb. Top-of-document
+// strip: brandmark | lesson type / estimated time, divider, H1, standards.
+
+.c-lesson-banner__strip {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+
+  td {
+    padding: 0 !important;
+    border: 0;
+    vertical-align: middle;
+  }
+}
+
+.c-lesson-banner__brand {
+  width: 25%;
+  text-align: left;
+}
+
+.c-lesson-banner__brand-img {
+  max-height: 36pt;
+  max-width: 120pt;
+}
+
+.c-lesson-banner__type {
+  font-family: $font-family-body !important;
+  font-size: 12pt !important;
+  font-weight: bold !important;
+  color: $color-text !important;
+  text-align: right;
+}
+
+.c-lesson-banner__time {
+  font-family: $font-family-body !important;
+  font-size: $font-size-body !important;
+  color: $color-text !important;
+  text-align: right;
+}
+
+.c-lesson-banner__divider {
+  border: 0;
+  border-top: 1pt solid $color-text;
+  margin: 4pt 0;
+}
+
+.c-lesson-banner__title {
+  // Inherits H1 defaults above; class exists for view-level targeting.
+  margin-bottom: $space-heading-large;
+}
+
+.c-lesson-banner__standards {
+  font-family: $font-family-body !important;
+  font-size: $font-size-body !important;
+  color: $color-text !important;
+  margin: 0 0 $space-heading-large 0;
+}
+
+// --- Lesson overview (description bullets) -------------------------------
+// Rendered by app/views/documents/pdf/_header.html.erb, fed by the
+// description-past / description / description-future metadata.
+
+.c-lesson-overview__list {
+  margin: 0 0 $space-heading-large 0;
+  padding-left: 36pt;
+
+  li > p {
+    margin: 0;
+    padding: 0;
+  }
+}
+
+// --- Lesson vocabulary (inline line) -------------------------------------
+
+.c-lesson-vocabulary {
+  font-family: $font-family-body !important;
+  font-size: $font-size-body !important;
+  color: $color-text !important;
+  margin: 0 0 $space-heading-large 0;
+}
+
+// --- Callout — inline (1-row 2-col) variant ------------------------------
+// Rendered by lib/doc_template/templates/callout_inline.html.erb when the
+// authored callout table has exactly one row. Side-by-side: icon+label on
+// the left, content on the right. The legacy 3-row shape uses
+// callout.html.erb and the existing .o-ld-callout / .o-ld-callout__header
+// styles (untouched).
+
+// --- Lesson materials summary (aggregated from activity-metadata) --------
+// Rendered above the activities by app/views/documents/pdf/_header.html.erb.
+// 5-row label/value table — empty values render as "None".
+
+.c-lesson-materials__heading {
+  margin-bottom: 4pt;
+}
+
+.c-lesson-materials__table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 1pt solid $color-text;
+  margin: 0 0 $space-heading-large 0;
+
+  th,
+  td {
+    border: 1pt solid $color-text;
+    padding: 4pt 8pt !important;
+    vertical-align: top;
+    font-family: $font-family-body !important;
+    font-size: $font-size-body !important;
+    color: $color-text !important;
+  }
+
+  th {
+    width: 30%;
+    text-align: left;
+    font-weight: bold !important;
+  }
+}
+
+// --- Activity (flowing layout) -------------------------------------------
+// Rendered by lib/doc_template/templates/activity.html.erb. Drops the
+// legacy bordered-table wrapping in favor of an H3 heading + plain text
+// meta lines + body content, per the spec mockup.
+
+.o-ld-activity {
+  margin: $space-heading-large 0 0;
+
+  &__divider {
+    border: 0;
+    border-top: 1pt solid $color-text-muted;
+    margin: $space-heading-large 0;
+  }
+
+  &__heading {
+    // Inherits H3 typography (14pt bold #434343) from headings ladder above.
+    margin-bottom: 4pt;
+  }
+
+  &__alert {
+    font-style: italic !important;
+    margin: 0 0 4pt 0;
+  }
+
+  &__meta,
+  &__materials,
+  &__metacognition,
+  &__standard {
+    font-family: $font-family-body !important;
+    font-size: $font-size-body !important;
+    color: $color-text !important;
+    margin: 0 0 4pt 0;
+  }
+
+  &__guidance {
+    margin: $space-heading-large 0;
+    padding-left: 12pt;
+    border-left: 2pt solid $color-text-muted;
+
+    p {
+      margin: 0 0 2pt 0;
+    }
+  }
+}
+
+.o-ld-callout--inline {
+  margin: $space-heading-large 0;
+
+  .o-ld-callout__layout {
+    width: 100%;
+    border: 1pt solid $color-text;
+    border-collapse: collapse;
+  }
+
+  .o-ld-callout__label {
+    width: 25%;
+    padding: 8pt !important;
+    vertical-align: middle;
+    text-align: center;
+    border-right: 1pt solid $color-text;
+
+    p {
+      margin: 0;
+      padding: 0;
+    }
+  }
+
+  .o-ld-callout__icon {
+    font-family: $font-family-body !important;
+    font-size: 20pt;
+    font-weight: bold !important;
+    color: $color-text !important;
+    line-height: 1;
+    margin-bottom: 4pt;
+  }
+
+  .o-ld-callout__type {
+    font-family: $font-family-body !important;
+    font-size: $font-size-body !important;
+    font-weight: 400 !important;
+    color: $color-text !important;
+    line-height: $line-height-body;
+  }
+
+  .o-ld-callout__body {
+    padding: 8pt 12pt !important;
+    vertical-align: middle;
+
+    p {
+      margin: 0;
+      padding: 0;
+    }
+  }
+}
