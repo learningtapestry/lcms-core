@@ -12,7 +12,8 @@ This document defines the `unit-metadata` table expected in Google Docs sources.
 | :---- | :---- | :---- |
 | `subject` | text | Required |
 | `grade` | number | Required |
-| `course-name` | text | Optional, can be blank |
+| `course` | text | Optional, can be blank |
+| `version` | text | Optional, can be blank; shown in the lesson footer (e.g., "v1.0") |
 | `unit-id` | unique alphanumeric id | Required |
 | `unit-title` | text | Required |
 | `unit-title-Spanish` | text | Optional, can be blank |
@@ -21,7 +22,7 @@ This document defines the `unit-metadata` table expected in Google Docs sources.
 | `description` | text | Required |
 | `copyright` | text | Optional, can be blank |
 | `license` | text | Optional, can be blank |
-| `version` | text | Optional, tracks the unit version |
+| `acknowledgements` | text | Optional, can be blank |
 | `unit-materials` | comma separated list | Materials aligned to the unit level, using material ids |
 
 ## Validation Expectations
@@ -32,7 +33,7 @@ This document defines the `unit-metadata` table expected in Google Docs sources.
 `grade`
 : required numeric value
 
-`course-name`
+`course`
 : optional text value
 
 `unit-id`
@@ -59,7 +60,7 @@ This document defines the `unit-metadata` table expected in Google Docs sources.
 `license`
 : optional text value
 
-`version`
+`acknowledgements`
 : optional text value
 
 `unit-materials`

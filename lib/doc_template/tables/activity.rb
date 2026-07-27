@@ -8,7 +8,7 @@ module DocTemplate
       MATERIALS_KEYS = %w(activity-materials-student activity-materials-pair
                           activity-materials-group activity-materials-class
                           activity-materials-teacher).freeze
-      GROUPING_OPTIONS = %w(individual partners group class).freeze
+      GROUPING_OPTIONS = ["individual", "partners", "small group", "class"].freeze
       LMS_TYPE_OPTIONS = %w(assignment discussion assessment reference).freeze
       LMS_FIELDS = %w(lms-title lms-title-spanish lms-instructions
                        lms-instructions-spanish lms-type).freeze
