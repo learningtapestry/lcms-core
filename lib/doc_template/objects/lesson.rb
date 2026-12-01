@@ -7,7 +7,9 @@ module DocTemplate
       attribute :description, :string, default: ""
       attribute :description_past, :string, default: ""
       attribute :description_future, :string, default: ""
-      attribute :grade, :integer
+      attribute :estimated_time, :string, default: ""
+      # Text, not a number: Kindergarten and Pre-K are "K" and "PK".
+      attribute :grade, :string, default: ""
       attribute :learning_targets, :string, default: ""
       attribute :lesson, :string, default: ""
       attribute :lesson_label, :string, default: ""
@@ -31,6 +33,7 @@ module DocTemplate
       attribute :type, :string, default: "core"
       attribute :unit, :string, default: ""
       attribute :unit_id, :string, default: ""
+      attribute :vocabulary, :string, default: ""
 
       attr_accessor :lesson_prep
 

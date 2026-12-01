@@ -3,6 +3,7 @@
 module DocTemplate
   module Objects
     class Unit < Base
+      attribute :acknowledgements, :string, default: ""
       attribute :copyright, :string, default: ""
       attribute :course_name, :string, default: ""
       attribute :description, :string, default: ""

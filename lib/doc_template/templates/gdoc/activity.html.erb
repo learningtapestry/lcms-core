@@ -1,68 +1,70 @@
-<div class="o-ld-activity-wrapper" data-id="<%= @tmpl[:activity].anchor %>" data-tag="<%= @tmpl[:placeholder] %>">
-  <div class="o-ld-hr--l2">
-    <hr>
+<%
+  activity = @tmpl[:activity]
+  type_label = activity_type_label(activity.activity_type)
+  group_label = student_grouping_label(activity.student_grouping)
+  materials_list = activity_materials_list(activity)
+%>
+<%# The activity is rendered FLAT (no wrapping <div>) for the Gdoc: Google Docs'
+    HTML import promotes a heading to its Heading 3 style only when the heading
+    is a direct child of <body> — a heading nested inside a <div> is imported as
+    Normal text (which is why the wrapped <h3>/<p> never became a real heading).
+    Flattened, the <h3> below maps natively, the same way the top-level Lesson
+    Content / Lesson Preparation <h2>s do, so no font-size workaround is needed.
+    The inline font-family is required because a paragraph mapped to a named
+    Heading style imports with that style's default font (Arial) and ignores our
+    CSS font — every Gdoc heading carries it for the same reason. The wrapper's
+    other roles are inert here (its anchor/data-tag are unused in the Gdoc path
+    and its margin is dropped on import). The PDF keeps its wrapping div +
+    <h3 class> (default activity.html.erb). %>
+<% if activity.alert.present? %>
+  <p class="o-ld-activity__alert"><%= activity.alert %></p>
+<% end %>
+
+<h3><span class="o-gdoc-h3"><% if activity.idx.present? %>Activity <%= activity.idx %>: <% end %><%= activity.activity_title %><% if activity.time.to_i.positive? %> (<%= activity.time %> minutes)<% end %><% if activity.activity_label.present? %> <%= activity.activity_label.upcase %><% end %></span></h3>
+
+<% if type_label.present? || group_label.present? %>
+  <p class="o-ld-activity__meta">
+    <% if type_label.present? %><strong><%= type_label %></strong><% end %><% if type_label.present? && group_label.present? %> <% end %><% if group_label.present? %>(<%= group_label %>)<% end %>
+  </p>
+<% end %>
+
+<% if activity.activity_type_purpose.present? %>
+  <p class="o-ld-activity__purpose"><%= raw render_tags(html_escape(activity.activity_type_purpose)) %></p>
+<% end %>
+
+<% if materials_list.present? %>
+  <p class="o-ld-activity__materials">Materials: <%= raw resolve_material_tokens(materials_list) %></p>
+<% end %>
+
+<% if activity.submission_required %>
+  <p class="o-ld-activity__submission"><%= I18n.t("activity.submission_required") %></p>
+<% end %>
+
+<% if activity.activity_description.present? %>
+  <%# Google Docs drops the description's top margin, so the blank line above
+      it is a spacer paragraph (body size, see .o-ld-activity__spacer). %>
+  <p class="o-ld-activity__spacer">&nbsp;</p>
+  <div class="o-ld-activity__description"><%= raw labeled_description(render_tags(activity.activity_description)) %></div>
+<% end %>
+
+<% if activity.activity_metacognition.present? %>
+  <p class="o-ld-activity__metacognition"><%= raw render_tags(activity.activity_metacognition) %></p>
+<% end %>
+
+<% if activity.activity_guidance.present? %>
+  <div class="o-ld-activity__guidance">
+    <p><strong>Guidance:</strong></p>
+    <%= raw render_tags(activity.activity_guidance) %>
   </div>
+<% end %>
 
-  <% if @tmpl[:activity].alert.present? %>
-      <table class="o-ld-activity__optional text-center o-simple-table">
-        <tr>
-          <td><%= @tmpl[:activity].alert %></td>
-        </tr>
-      </table>
-  <% end %>
+<% if activity.activity_standard.present? %>
+  <p class="o-ld-activity__standard"><strong>Standards:</strong> <%= activity.activity_standard %></p>
+<% end %>
 
-  <table id="<%= @tmpl[:activity].anchor %>" class="o-simple-table cs-bg--math-activity-bg %>">
-    <tr>
-      <td class="u-table-wrap--l2 cs-border-top--math">
-        <table class="o-simple-table u-pdf-nobreak u-pdf-nobreak--around">
-          <% if @tmpl[:activity].activity_type.present? %>
-            <tr>
-              <td colspan="2" class="cs-txt--math-base u-txt--title-type">
-                <%= @tmpl[:activity].activity_type.upcase %>
-              </td>
-            </tr>
-          <% end %>
-          <tr>
-            <td class="o-ld-title__title">
-              <h3 class="o-ld-title__title--h3">
-                <%= 'Optional: ' if @tmpl[:activity].optional %>
-                <%= @tmpl[:activity].activity_title %>
-              </h3>
-            </td>
-            <td class="o-ld-title__time o-ld-title__time--h3 u-text--right"><%= @tmpl[:activity].time.zero? ? '&mdash;' : "#{@tmpl[:activity].time} mins" %></td>
-          </tr>
-        </table>
-
-        <% if @tmpl[:activity].activity_metacognition.present? %>
-          <span class="u-txt--ld-activity-teaser">
-            <%= @tmpl[:activity].activity_metacognition %>
-          </span>
-        <% end %>
-
-        <% if @tmpl[:activity].activity_guidance.present? %>
-          <table class="o-simple-table cs-bg--math-activity-guidance-bg">
-            <tr>
-              <td class="u-table-wrap">
-                <p class="cs-txt--math-base u-txt--title-type u-padding-bottom--xs">
-                  <strong>GUIDANCE</strong>
-                </p>
-                <%= @tmpl[:activity].activity_guidance %>
-              </td>
-            </tr>
-          </table>
-          <p class="do-not-strip"></p>
-        <% end %>
-
-        <% if @tmpl[:activity].activity_standard.present? %>
-            <p>
-              <strong>Standard: </strong>
-              <span><%= @tmpl[:activity].activity_standard %></span>
-            </p>
-        <% end %>
-
-        <%= @tmpl[:content] %>
-
-      </td>
-    </tr>
-  </table>
-</div>
+<% if @tmpl[:content].present? %>
+  <%# Blank line between the activity's metadata lines and its content
+      (a spacer paragraph, since Google Docs drops margins). %>
+  <p class="o-ld-activity__spacer">&nbsp;</p>
+  <%= @tmpl[:content] %>
+<% end %>
