@@ -346,7 +346,7 @@ describe DocumentPresenter do
 
       before do
         unit = lessons.first.resource.ancestors.find(&:unit?)
-        unit.update_columns(metadata: unit.metadata.merge("course" => "Biology"))
+        unit.update_columns(metadata: unit.metadata.merge("course-name" => "Biology"))
       end
 
       it "counts the unit's lessons into the breadcrumb" do
@@ -402,7 +402,7 @@ describe DocumentPresenter do
       # The unit Resource carries unit-metadata (populated by UnitBuildService).
       unit = document.resource.ancestors.find(&:unit?)
       unit.update_columns(metadata: unit.metadata.merge(
-        "course" => "Biology", "version" => "v1.0", "unit-title" => "Cells"
+        "course-name" => "Biology", "version" => "v1.0", "unit-title" => "Cells"
       ))
     end
 

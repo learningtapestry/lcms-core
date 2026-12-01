@@ -274,13 +274,13 @@ RSpec.describe "Admin::Settings", type: :request do
 
     it "persists submitted labels as a key => label Hash" do
       patch settings_path, params: {
-        student_groupings: { "class" => "Whole Class", "small group" => "Small Groups" }
+        student_groupings: { "class" => "Whole Class", "group" => "Small Groups" }
       }
 
       expect(response).to redirect_to(settings_path)
       expect(Setting.find_by(key: "documents").value["student_groupings"]).to eq(
         "class" => "Whole Class",
-        "small group" => "Small Groups"
+        "group" => "Small Groups"
       )
     end
 

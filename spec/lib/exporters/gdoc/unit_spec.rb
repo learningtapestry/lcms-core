@@ -8,7 +8,7 @@ describe Exporters::Gdoc::Unit do
       "subject" => "math", "grade" => "grade 2", "unit" => "unit 1",
       "unit_title" => "How do we explore and make choices about the world around us?",
       "unit_topic" => "Observing Our Natural World",
-      "course" => "Kindergarten",
+      "course-name" => "Kindergarten",
       "copyright" => "© San Mateo County Office of Education",
       "description" => "<p>This unit explores the interactions between humans and the environment.</p>",
       "license" => %(<p>Licensed under: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a></p>),

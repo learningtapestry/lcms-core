@@ -19,7 +19,7 @@ module DocTemplate
       # The Materials table keeps each entry's bold/italics (DocumentPresenter
       # #materials_summary), so these rows are also captured as HTML.
       HTML_COPY_FIELDS = MATERIALS_KEYS
-      GROUPING_OPTIONS = ["individual", "partners", "small group", "class"].freeze
+      GROUPING_OPTIONS = %w(individual partners group class).freeze
       LMS_TYPE_OPTIONS = %w(assignment discussion assessment reference).freeze
       LMS_FIELDS = %w(lms-title lms-title-spanish lms-instructions
                        lms-instructions-spanish lms-type).freeze

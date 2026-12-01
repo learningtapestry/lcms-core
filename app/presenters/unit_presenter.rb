@@ -57,7 +57,7 @@ class UnitPresenter < ContentPresenter
 
   # Bundled-document footer, second line: "<course> • <unit title>".
   def footer_breadcrumb
-    [course, unit_title].compact_blank.join(" • ").presence
+    [course_name, unit_title].compact_blank.join(" • ").presence
   end
 
   # The unit document is the head of the Teacher Bundle to Print, so its Google
@@ -71,7 +71,7 @@ class UnitPresenter < ContentPresenter
   end
 
   def gdoc_header
-    [["{course}"], [course]]
+    [["{course}"], [course_name]]
   end
 
   def gdoc_template_id

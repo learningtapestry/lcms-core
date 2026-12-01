@@ -63,7 +63,7 @@ describe UnitPresenter do
   describe "bundled-document footer lines" do
     let(:metadata) do
       super().merge("copyright" => "© San Mateo County Office of Education", "version" => "August 2026",
-                    "course" => "Kindergarten", "unit_title" => "How do we explore?")
+                    "course-name" => "Kindergarten", "unit_title" => "How do we explore?")
     end
 
     it "joins copyright and version" do
@@ -76,7 +76,7 @@ describe UnitPresenter do
 
     it "skips blank parts" do
       unit.metadata.delete("version")
-      unit.metadata.delete("course")
+      unit.metadata.delete("course-name")
 
       expect(presenter.footer_copyright).to eq "© San Mateo County Office of Education"
       expect(presenter.footer_breadcrumb).to eq "How do we explore?"
@@ -97,7 +97,7 @@ describe UnitPresenter do
 
   describe "Gdoc post-processing hooks" do
     let(:metadata) do
-      super().merge("copyright" => "© X", "version" => "2026", "course" => "K", "unit_title" => "T")
+      super().merge("copyright" => "© X", "version" => "2026", "course-name" => "K", "unit_title" => "T")
     end
 
     it "fills the bundled-document template placeholders" do

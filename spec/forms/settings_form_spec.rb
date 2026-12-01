@@ -110,11 +110,11 @@ RSpec.describe SettingsForm do
 
   describe "#save with a :label_map field" do
     it "persists submitted labels as a key => label Hash" do
-      expect(form(student_groupings: { "class" => "Whole Class", "small group" => "Small Groups" }).save).to be(true)
+      expect(form(student_groupings: { "class" => "Whole Class", "group" => "Small Groups" }).save).to be(true)
 
       expect(Settings.get(:documents)["student_groupings"]).to eq(
         "class" => "Whole Class",
-        "small group" => "Small Groups"
+        "group" => "Small Groups"
       )
     end
 

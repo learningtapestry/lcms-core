@@ -29,8 +29,7 @@ describe DocTemplate::Tables::Unit do
           "unit-topic" => "Variable relationships",
           "unit-topic-spanish" => "Relaciones entre variables",
           "copyright" => "Learning Tapestry",
-          "license" => "CC BY-NC",
-          "version" => "1.0",
+                    "version" => "1.0",
           "unit-materials" => "MAT-1, MAT-2"
         )
       end

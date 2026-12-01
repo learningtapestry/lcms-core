@@ -93,7 +93,7 @@ describe DocTemplate::Tags::Helpers do
       before { Settings.set(:documents, "student_groupings" => { "class" => "Whole Class" }) }
 
       it "falls back to titleizing the raw key" do
-        expect(helper.student_grouping_label("small group")).to eq("Small Group")
+        expect(helper.student_grouping_label("group")).to eq("Group")
       end
     end
 

@@ -83,7 +83,7 @@ class DocumentPresenter < ContentPresenter
   # The course name, from unit-metadata. Feeds #footer_course_lesson rather than
   # a line of its own — see there.
   def footer_course
-    unit_metadata&.course.presence
+    unit_metadata&.course_name.presence
   end
 
   # Footer breadcrumb: "Course • Lesson 1 of 12".

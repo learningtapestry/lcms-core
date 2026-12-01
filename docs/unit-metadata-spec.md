@@ -12,7 +12,7 @@ This document defines the `unit-metadata` table expected in Google Docs sources.
 | :---- | :---- | :---- |
 | `subject` | text | Required |
 | `grade` | number, or K / PK for Kindergarten / Pre-K | Required |
-| `course` | text | Optional, can be blank |
+| `course-name` | text | Optional, can be blank |
 | `version` | text | Optional, can be blank; shown in the lesson footer (e.g., "v1.0") |
 | `unit-id` | unique alphanumeric id | Required |
 | `unit-title` | text | Required |
@@ -33,7 +33,7 @@ This document defines the `unit-metadata` table expected in Google Docs sources.
 `grade`
 : required numeric value
 
-`course`
+`course-name`
 : optional text value
 
 `unit-id`

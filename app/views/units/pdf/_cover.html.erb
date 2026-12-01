@@ -24,8 +24,8 @@
   <% if unit.unit_topic.present? %>
     <p class="c-unit-cover__topic"><%= unit.unit_topic %></p>
   <% end %>
-  <% if unit.course.present? %>
-    <p class="c-unit-cover__course"><%= unit.course %></p>
+  <% if unit.course_name.present? %>
+    <p class="c-unit-cover__course"><%= unit.course_name %></p>
   <% end %>
   <p class="c-unit-cover__edition"><%= t("unit.cover.teacher_edition") %></p>
 </section>

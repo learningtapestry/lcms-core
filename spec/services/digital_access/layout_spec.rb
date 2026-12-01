@@ -37,7 +37,7 @@ describe DigitalAccess::Layout do
   let(:section1) { instance_double(SectionPresenter, section_number: "1", section_title: "Seeds", lessons: [lesson1, lesson3]) }
   let(:section3) { instance_double(SectionPresenter, section_number: "3", section_title: "Fruit", lessons: []) }
   let(:unit) do
-    instance_double(UnitPresenter, course: "Kindergarten Science", unit_id: "k-u1", unit_title: "Plants",
+    instance_double(UnitPresenter, course_name: "Kindergarten Science", unit_id: "k-u1", unit_title: "Plants",
                                    unit_number: "1", sections: [section1, section3])
   end
 

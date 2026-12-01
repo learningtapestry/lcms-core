@@ -72,7 +72,7 @@ module DigitalAccess
     end
 
     def course_name
-      @unit.course.presence || I18n.t("digital_access.course")
+      @unit.course_name.presence || I18n.t("digital_access.course")
     end
 
     def unit_source_id
